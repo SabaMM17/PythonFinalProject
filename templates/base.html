@@ -2,34 +2,40 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Car Rental{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'style.css' %}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}RentSpace{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
-<body>
-        
 
-    <header class="site-header">
-        
-        <a href="{% url 'home' %}" class="site-logo">Rent<span>Space</span></a>
-    
-        <nav class="site-nav">
+    <body>
 
-            <a href="{% url 'home' %}">Catalog</a>
-            <a href="{% url 'about' %}">About</a>
-            <a href="{% url 'login' %}">Login</a>
-            <a href="{% url 'register' %}">Register</a>
-    
-        </nav>
-        
-    </header>
+        <div class="page-wrap">
+            <header class="site-header">
+                <a href="{% url 'home' %}" class="site-logo">Rent<span>Space</span></a>
 
+                <nav class="site-nav">
+                    <a href="{% url 'home' %}">Catalog</a>
+                    <a href="{% url 'about' %}">About</a>
 
-    
-    {% block content %}
-    {% endblock %}
+                    {% if user.is_authenticated %}
+                    <span class="nav-user">Hi, {{ user.username }}</span>
+                    <form method="POST" action="{% url 'logout' %}" class="logout-form">
+                        {% csrf_token %}
+                        <button type="submit" class="logout-btn">Log out</button>
+                    </form>
+                    {% else %}
+                    <a href="{% url 'login' %}">Log in</a>
+                    <a href="{% url 'register' %}">Register</a>
+                    {% endif %}
+                </nav>
+            </header>
 
+            <main>
+            {% block content %}
+            {% endblock %}
+            </main>
+        </div>
+    </body>
 
-</body>
 </html>
