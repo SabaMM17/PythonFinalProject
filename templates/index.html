@@ -2,30 +2,50 @@
 {% block title %} Catalog {% endblock %}
 
 {% block content %}
+  <div class="catalog-top">
     <h1>Car Catalog</h1>
 
-    <form method="GET">
-        <input type="text" name="q" placeholder="ძებნა.." value="{{ request.GET.q }}">
+    <form method="GET" class="filter-form">
+      <input type="text" name="q" placeholder="ძებნა.." value="{{ request.GET.q }}">
 
-        <select name="brand">
-            <option value="">ყველა</option>
-            {% for b in brands %}
-                <option value="{{ b.id }}" {% if request.GET.brand == b.id|stringformat:"s" %}selected{% endif %}>
-                    {{ b.name }}
-                </option>
-            {% endfor %}
-        </select>
-
-        <button type="submit">გაფილტვრა</button>
-    </form>
-
-    <hr>
-
-    <ul>
-        {% for car in cars %}
-            <li>{{ car }}</li>
-        {% empty %}
-            <li>პროდუქტი ვერ მოიძებნა</li>
+      <select name="brand">
+        <option value="">ყველა</option>
+        {% for b in brands %}
+          <option value="{{ b.id }}" {% if request.GET.brand == b.id|stringformat:"s" %}selected{% endif %}>
+            {{ b.name }}
+          </option>
         {% endfor %}
-    </ul>
+      </select>
+
+      <button type="submit">გაფილტვრა</button>
+    </form>
+  </div>
+
+  <div class="car-grid">
+    {% for car in cars %}
+        <div class="car-card">
+            <div class="car-thumb">
+                {% if car.image_url %}
+                    <img src="{{ car.image_url }}" alt="{{ car.title }}">
+                {% else %}
+                    🚘
+                {% endif %}
+            </div>
+
+            <div class="car-body">
+                <h3 class="car-title">{{ car.title }}</h3>
+                <p class="car-meta">
+                    {{ car.brand.name }} • {{ car.year }} • {{ car.horsepower }} hp ({{ car.power_category }})
+                </p>
+
+                <div class="car-footer">
+                    <span class="car-price">{{ car.price }} ₾ / დღეში</span>
+                    <a href="#" class="car-view-btn">View</a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+      <p>მანქანები ვერ მოიძებნა.</p>
+    {% endfor %}
+  </div>
 {% endblock %}
