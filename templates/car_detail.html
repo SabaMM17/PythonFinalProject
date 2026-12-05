@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}{{ car.title }}{% endblock %}
+
+{% block content %}
+  <div class="detail-wrap">
+    <a href="{% url 'home' %}" class="back-link">კატალოგში დაბრუნება</a>
+
+    {% if user.is_authenticated %}
+      <div class="detail-card">
+        <div class="detail-media">
+          {% if car.image_url %}
+            <img src="{{ car.image_url }}" alt="{{ car.title }}">
+          {% else %}
+            <div class="detail-placeholder">🚗</div>
+          {% endif %}
+        </div>
+
+        <div class="detail-info">
+          <span class="detail-badge">{{ car.brand.name }} • {{ car.brand.country }}</span>
+          <h1>{{ car.title }}</h1>
+          <p class="detail-meta">
+            წელი: <strong>{{ car.year }}</strong> • სიმძლავრე: <strong>{{ car.horsepower }} hp</strong> ({{ car.power_category }})
+          </p>
+          <p class="detail-price">{{ car.price }} ₾ / დღეში</p>
+          <p class="detail-desc">{{ car.description }}</p>
+          <p class="detail-author">ავტორი: {{ car.author.username }}</p>
+        </div>
+      </div>
+
+      <div class="comments-section">
+        <h2>შეფასებები ({{ comments.count }})</h2>
+
+        <form method="POST" class="comment-form">
+          {% csrf_token %}
+          <label>შეფასება (1-5):</label>
+          {{ form.rating }}
+
+          <label>კომენტარი:</label>
+          {{ form.text }}
+
+          <button type="submit">დამატება</button>
+        </form>
+
+        <div class="comment-list">
+          {% for c in comments %}
+            <div class="comment-item">
+              <div class="comment-head">
+                <strong>{{ c.author.username }}</strong>
+                <span>★ {{ c.rating }}/5</span>
+              </div>
+              <p>{{ c.text }}</p>
+            </div>
+          {% empty %}
+            <p class="no-comments">ჯერ შეფასებები არ არის.</p>
+          {% endfor %}
+        </div>
+      </div>
+
+    {% else %}
+      <div class="auth-wall">
+        <h2>ავტორიზაცია აუცილებელია</h2>
+        <p>ავტომობილის დეტალური მონაცემებისა და შეფასებების სანახავად, პირველ რიგში გაიარეთ ავტორიზაცია.</p>
+        <div class="auth-wall-actions">
+          <a href="{% url 'login' %}" class="btn-primary">Log in</a>
+          <a href="{% url 'register' %}" class="btn-secondary">Register</a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

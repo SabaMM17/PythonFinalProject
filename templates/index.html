@@ -40,7 +40,7 @@
 
                 <div class="car-footer">
                     <span class="car-price">{{ car.price }} ₾ / დღეში</span>
-                    <a href="#" class="car-view-btn">View</a>
+                    <a href="{% url 'car_detail' car.id %}" class="car-view-btn">View</a>
                 </div>
             </div>
         </div>
