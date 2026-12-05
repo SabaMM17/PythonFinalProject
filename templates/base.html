@@ -35,6 +35,26 @@
             {% block content %}
             {% endblock %}
             </main>
+
+            <footer class="site-footer">
+                <div class="footer-inner">
+                    <div class="footer-brand">
+                        <a href="{% url 'home' %}" class="site-logo">Rent<span>Space</span></a>
+                        <p>ავტომობილების კატალოგი და შეფასებების პლატფორმა.</p>
+                    </div>
+
+                    <div class="footer-links">
+                        <a href="{% url 'home' %}">Catalog</a>
+                        <a href="{% url 'about' %}">About</a>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p>© 2026 RentSpace • ყველა უფლება დაცულია</p>
+                </div>
+            </footer>
+
+
         </div>
     </body>
 

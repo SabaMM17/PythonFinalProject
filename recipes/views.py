@@ -1,14 +1,14 @@
-
-from django.shortcuts import render, redirect
+from django.shortcuts import render, get_object_or_404, redirect
 from .models import Brand, Car, Comment
 from .forms import CommentForm
 
 
 def car_list(request):
+  
   q = request.GET.get("q")
   brand_id = request.GET.get("brand")
 
-  cars = Car.objects.all()
+  cars = Car.objects.all().order_by("-created_at")
 
   if q:
     cars = cars.filter(title__icontains=q)
@@ -16,21 +16,17 @@ def car_list(request):
   if brand_id:
     cars = cars.filter(brand_id=brand_id)
 
-
   context = {
     "cars": cars,
     "brands": Brand.objects.all(),
   }
   return render(request, "index.html", context)
 
-
 def about_view(request):
   return render(request, "about.html")
 
-
 def car_detail(request, pk):
-
-  car = Car.objects.get(id=pk)
+  car = get_object_or_404(Car, pk=pk)
   comments = Comment.objects.filter(car=car).order_by("-created_at")
   form = CommentForm()
 
@@ -39,16 +35,14 @@ def car_detail(request, pk):
       return redirect("login")
 
     form = CommentForm(request.POST)
-
     if form.is_valid():
-      
       Comment.objects.create(
         car=car,
         author=request.user,
         rating=form.cleaned_data["rating"],
         text=form.cleaned_data["text"],
       )
-      return redirect("car_detail", pk=car.id)
+      return redirect("car_detail", pk=car.pk)
 
   context = {
     "car": car,
