@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — RentSpace{% endblock %}
+
+{% block content %}
+  <div class="form-wrap">
+    <h2>{{ title }}</h2>
+
+    <form method="POST">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn-primary">Save</button>
+      <a href="{% url 'home' %}" class="btn-secondary">Cancel</a>
+    </form>
+  </div>
+{% endblock %}

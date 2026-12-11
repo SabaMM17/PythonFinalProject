@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Delete Car — RentSpace{% endblock %}
+
+{% block content %}
+  <div class="form-wrap">
+    <h2>მანქანის წაშლა</h2>
+    <p>დარწმუნებული ხარ, რომ გინდა წაშალო <strong>{{ car.title }}</strong>?</p>
+
+    <form method="POST">
+      {% csrf_token %}
+      <button type="submit" class="btn-primary">დიახ, წაშალე</button>
+      <a href="{% url 'car_detail' car.pk %}" class="btn-secondary">გაუქმება</a>
+    </form>
+  </div>
+{% endblock %}
