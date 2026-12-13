@@ -18,3 +18,6 @@
 - **Admin:** `admin` / `admin`
 - **User 1:** `saba11@gmail.com ` / `sabasaba`
 - **User 2:** `saba1@gmail.com` / `sabasaba`
+
+## სქრინშოტი
+![RentSpace Screenshot](screenshots/Screenshot1.png)
